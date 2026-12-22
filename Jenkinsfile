@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        REGISTRY = "localhost:5000"
+        REGISTRY = "localhost:5050"
         IMAGE_NAME = "abh-app"
     }
 
@@ -15,7 +15,7 @@ pipeline {
 
         stage('2. Application Build & Test') {
             steps {
-                bat 'C:\\Users\\AMULYA\\AppData\\Local\\Programs\\Python\\Python312\\python.exe'
+                bat 'C:\\Users\\AMULYA\\AppData\\Local\\Programs\\Python\\Python312\\python.exe app.py'
             }
         }
 
@@ -28,7 +28,6 @@ pipeline {
         stage('4. Push Image to Registry') {
             steps {
                 bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
-               
             }
         }
     }
@@ -39,3 +38,4 @@ pipeline {
         }
     }
 }
+
