@@ -25,7 +25,16 @@ pipeline {
             }
         }
 
-        stage('4. Push Image to Registry') {
+        stage('4. Ensure Local Registry is Running') {
+            steps {
+                bat '''
+                    docker rm -f registry 2>nul
+                    docker run -d -p 5050:5000 --restart=always --name registry registry:2
+                '''
+            }
+        }
+
+        stage('5. Push Image to Registry') {
             steps {
                 bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
             }
@@ -38,4 +47,5 @@ pipeline {
         }
     }
 }
+
 
